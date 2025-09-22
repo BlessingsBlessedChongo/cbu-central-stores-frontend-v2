@@ -1,0 +1,94 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Requests - CBU Central Stores{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="h3 mb-0">Requests</h1>
+            <p class="text-muted">Manage stock requests</p>
+        </div>
+        <div class="col-auto">
+            <a href="{{ url_for('requests.create_request') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Create Request
+            </a>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover" id="requestsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Priority</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Blockchain Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+                            <td>{{ req.id }}</td>
+                            <td>{{ req.item }}</td>
+                            <td>{{ req.quantity }}</td>
+                            <td>{{ req.priority }}</td>
+                            <td>{{ req.department }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if req.status == 'approved' else 'warning' if req.status == 'pending' else 'danger' }}">
+                                    {{ req.status | capitalize }}
+                                </span>
+                            </td>
+                            <td>
+                                {% set verification = blockchain_verification(req.id, 'request') %}
+                                <span class="badge bg-{{ 'success' if verification.verified else 'warning' }}">
+                                    {{ 'Verified' if verification.verified else 'Pending' }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if session.user_role in ['stores_manager', 'admin'] %}
+                                    <a href="{{ url_for('requests.edit_request', request_id=req.id) }}" class="btn btn-sm btn-info">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    $('#requestsTable').DataTable({
+        order: [[0, 'desc']],
+        pageLength: 10,
+        responsive: true
+    });
+
+    WebSocketManager.send('subscribe_requests', { user_id: '{{ session.user.username | default("unknown") }}' });
+});
+</script>
+{% endblock %}

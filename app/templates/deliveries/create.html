@@ -1,0 +1,47 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Create Delivery - CBU Central Stores{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Create New Delivery</h1>
+    <div class="card">
+        <div class="card-body">
+            <form method="POST" id="deliveryForm">
+                <div class="mb-3">
+                    <label for="stock_id" class="form-label">Stock Item</label>
+                    <select name="stock_id" id="stock_id" class="form-select" required>
+                        <option value="">Select Stock Item</option>
+                        {% for stock in stocks %}
+                        <option value="{{ stock.id }}">{{ stock.item_name }} ({{ stock.current_quantity }} available)</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="quantity" class="form-label">Quantity</label>
+                    <input type="number" name="quantity" id="quantity" class="form-control" required min="1">
+                </div>
+                <div class="mb-3">
+                    <label for="destination" class="form-label">Destination</label>
+                    <input type="text" name="destination" id="destination" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="delivery_date" class="form-label">Delivery Date</label>
+                    <input type="date" name="delivery_date" id="delivery_date" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="notes" class="form-label">Notes</label>
+                    <textarea name="notes" id="notes" class="form-control"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Create Delivery
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/form-validation.js') }}"></script>
+{% endblock %}

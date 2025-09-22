@@ -1,0 +1,79 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Deliveries - CBU Central Stores{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="h3 mb-0">Deliveries</h1>
+            <p class="text-muted">Manage stock deliveries</p>
+        </div>
+        <div class="col-auto">
+            <a href="{{ url_for('delivery.create_delivery') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Create Delivery
+            </a>
+            <a href="{{ url_for('delivery.damage_report') }}" class="btn btn-warning">
+                <i class="fas fa-exclamation-triangle"></i> Report Damage
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover" id="deliveriesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Stock Item</th>
+                            <th>Quantity</th>
+                            <th>Destination</th>
+                            <th>Delivery Date</th>
+                            <th>Blockchain Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for delivery in deliveries %}
+                        <tr>
+                            <td>{{ delivery.id }}</td>
+                            <td>{{ delivery.stock_item }}</td>
+                            <td>{{ delivery.quantity }}</td>
+                            <td>{{ delivery.destination }}</td>
+                            <td>{{ delivery.delivery_date | format_datetime }}</td>
+                            <td>
+                                {% set verification = blockchain_verification(delivery.id, 'delivery') %}
+                                <span class="badge bg-{{ 'success' if verification.verified else 'warning' }}">
+                                    {{ 'Verified' if verification.verified else 'Pending' }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('delivery.view_delivery', delivery_id=delivery.id) }}" 
+                                   class="btn btn-sm btn-info">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    $('#deliveriesTable').DataTable({
+        order: [[0, 'desc']],
+        pageLength: 10,
+        responsive: true
+    });
+
+    WebSocketManager.send('subscribe_deliveries', { user_id: '{{ session.user.username }}' });
+});
+</script>
+{% endblock %}

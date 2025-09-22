@@ -1,0 +1,43 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Damage Report - CBU Central Stores{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Report Damaged Stock</h1>
+    <div class="card">
+        <div class="card-body">
+            <form method="POST" id="damageReportForm">
+                <div class="mb-3">
+                    <label for="stock_id" class="form-label">Stock Item</label>
+                    <select name="stock_id" id="stock_id" class="form-select" required>
+                        <option value="">Select Stock Item</option>
+                        {% for stock in stocks %}
+                        <option value="{{ stock.id }}">{{ stock.item_name }} ({{ stock.current_quantity }} available)</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="quantity_damaged" class="form-label">Quantity Damaged</label>
+                    <input type="number" name="quantity_damaged" id="quantity_damaged" class="form-control" required min="1">
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description of Damage</label>
+                    <textarea name="description" id="description" class="form-control" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="reported_date" class="form-label">Reported Date</label>
+                    <input type="date" name="reported_date" id="reported_date" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Submit Report
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/form-validation.js') }}"></script>
+{% endblock %}

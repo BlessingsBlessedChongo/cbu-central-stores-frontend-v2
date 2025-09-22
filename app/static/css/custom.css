@@ -1,0 +1,119 @@
+/* Custom CSS for CBU Central Stores */
+
+:root {
+    --cbu-primary: #0056b3;
+    --cbu-secondary: #6c757d;
+    --cbu-success: #198754;
+    --cbu-danger: #dc3545;
+    --cbu-warning: #ffc107;
+    --cbu-info: #0dcaf0;
+}
+
+/* Loading animations */
+.loading-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Custom card styles */
+.card-hover {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Notification badges */
+.notification-badge {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Status indicators */
+.status-pending { background-color: var(--cbu-warning); color: black; }
+.status-approved { background-color: var(--cbu-success); color: white; }
+-status-rejected { background-color: var(--cbu-danger); color: white; }
+.status-delivered { background-color: var(--cbu-info); color: white; }
+
+/* Priority indicators */
+.priority-high { border-left: 4px solid var(--cbu-danger); }
+.priority-medium { border-left: 4px solid var(--cbu-warning); }
+.priority-low { border-left: 4px solid var(--cbu-success); }
+
+/* Table enhancements */
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 86, 179, 0.05);
+}
+
+/* Form enhancements */
+.form-control:focus {
+    border-color: var(--cbu-primary);
+    box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25);
+}
+
+/* Button enhancements */
+.btn-primary {
+    background-color: var(--cbu-primary);
+    border-color: var(--cbu-primary);
+}
+
+.btn-primary:hover {
+    background-color: #004494;
+    border-color: #004494;
+}
+
+/* Navigation enhancements */
+.navbar-brand {
+    font-weight: 600;
+}
+
+/* Dark theme support */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #1a1a1a;
+    --bs-body-color: #ffffff;
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: #2d2d2d;
+    border-color: #404040;
+}
+
+[data-bs-theme="dark"] .table {
+    --bs-table-bg: #2d2d2d;
+    --bs-table-color: #ffffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .navbar-nav {
+        margin-top: 10px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar, .btn, .alert, .footer {
+        display: none !important;
+    }
+    
+    .card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+}
